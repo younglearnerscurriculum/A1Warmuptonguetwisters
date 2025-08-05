@@ -136,6 +136,7 @@
         <button onclick="showRandomQuestions()">🎉 Generate!</button>
       </div>
       <ul id="questions"></ul>
+      <button id="regen-questions" onclick="regenQuestions()" style="display:none;">🔁 Generate Again</button>
     </div>
 
     <div id="twister-generator">
@@ -146,6 +147,7 @@
         <button onclick="showTwisters()">🔄 Generate!</button>
       </div>
       <ul id="twisters"></ul>
+      <button id="regen-twisters" onclick="regenTwisters()" style="display:none;">🔁 Generate Again</button>
     </div>
   </div>
 
@@ -163,6 +165,17 @@
 
     function showRandomQuestions() {
       const num = parseInt(document.getElementById('num').value, 10) || 5;
+      generateQuestions(num);
+      document.getElementById('question-inputs').style.display = 'none';
+      document.getElementById('regen-questions').style.display = 'block';
+    }
+
+    function regenQuestions() {
+      const num = parseInt(document.getElementById('num').value, 10) || 5;
+      generateQuestions(num);
+    }
+
+    function generateQuestions(num){
       const copy = [...questionsArray];
       const list = document.getElementById('questions');
       list.innerHTML = '';
@@ -174,7 +187,6 @@
         li.innerHTML = `<span class="emoji">${emoji}</span>${question}`;
         list.appendChild(li);
       }
-      document.getElementById('question-inputs').style.display = 'none';
     }
 
     const twisters = [
@@ -194,6 +206,18 @@
     function showTwisters() {
       let n = parseInt(document.getElementById('count').value, 10) || 1;
       n = Math.min(5, Math.max(1, n));
+      generateTwisters(n);
+      document.getElementById('twister-inputs').style.display = 'none';
+      document.getElementById('regen-twisters').style.display = 'block';
+    }
+
+    function regenTwisters() {
+      let n = parseInt(document.getElementById('count').value, 10) || 1;
+      n = Math.min(5, Math.max(1, n));
+      generateTwisters(n);
+    }
+
+    function generateTwisters(n){
       const copy = [...twisters];
       const list = document.getElementById('twisters');
       list.innerHTML = '';
@@ -205,7 +229,6 @@
         li.innerHTML = `<span class="emoji">${em}</span>${tt}`;
         list.appendChild(li);
       }
-      document.getElementById('twister-inputs').style.display = 'none';
     }
   </script>
 </body>
