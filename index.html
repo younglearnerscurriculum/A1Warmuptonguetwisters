@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Level 1 Warm-Up + Tongue Twisters</title>
+  <style>
+    body {
+      background: #f0f8ff;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    header {
+      background: linear-gradient(90deg, #87cefa, #1e90ff);
+      color: #fff;
+      text-align: center;
+      padding: 1rem;
+      font-size: 1.8rem;
+      font-weight: bold;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+    }
+    .container {
+      max-width: 900px;
+      width: 100%;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      padding: 2rem;
+      box-sizing: border-box;
+    }
+    h2 {
+      margin: 0;
+      padding: 0.75rem;
+      text-align: center;
+      border-radius: 8px;
+      color: #fff;
+    }
+    label {
+      display: block;
+      margin-top: 0.5rem;
+      font-weight: bold;
+    }
+    input {
+      width: 100%;
+      padding: 0.5rem;
+      margin-top: 0.25rem;
+      border-radius: 6px;
+      font-size: 1rem;
+      box-sizing: border-box;
+    }
+    button {
+      width: 100%;
+      padding: 0.75rem;
+      margin-top: 0.75rem;
+      color: #fff;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+      transition: 0.2s;
+    }
+    button:hover {
+      transform: scale(1.03);
+    }
+    ul {
+      margin-top: 1rem;
+      padding-left: 0;
+      list-style: none;
+    }
+    li {
+      margin: 0.5rem 0;
+      padding: 0.5rem;
+      border-radius: 6px;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      background: #fff;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .emoji {
+      margin-right: 0.5rem;
+      font-size: 1.3rem;
+    }
+
+    #randomizer {
+      background: #fff;
+      border: 3px dashed #ff69b4;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      padding: 1rem;
+    }
+    #randomizer h2 { background: linear-gradient(90deg, #ffb6c1, #ff69b4); }
+    #randomizer input { border: 2px solid #ffb6c1; }
+    #randomizer button { background: #ff69b4; }
+    #randomizer button:hover { background: #ff8c94; }
+    #questions li:nth-child(odd) { background: #fff0f5; }
+    #questions li:nth-child(even) { background: #e0ffff; }
+
+    #twister-generator {
+      background: #ffffff;
+      border: 3px dashed #00bcd4;
+      border-radius: 12px;
+      box-shadow: 0 6px 10px rgba(0,0,0,0.1);
+      padding: 1.5rem;
+    }
+    #twister-generator h2 { background: linear-gradient(90deg, #4dd0e1, #00bcd4); }
+    #twister-generator input { border: 2px solid #4dd0e1; }
+    #twister-generator button { background: #00bcd4; }
+    #twister-generator button:hover { background: #0097a7; }
+    #twisters li { background: #b2ebf2; }
+
+    footer {
+      text-align: center;
+      margin-top: auto;
+      padding: 1rem;
+      font-size: 0.9rem;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <header>🌟 Level 1 Warm-Up + Tongue Twisters 🌟</header>
+
+  <div class="container">
+    <div id="randomizer">
+      <h2>Level 1 Warm-Up Questions!</h2>
+      <div id="question-inputs">
+        <label for="num">How many questions? (max 5)</label>
+        <input type="number" id="num" min="1" max="5" value="5" />
+        <button onclick="showRandomQuestions()">🎉 Generate!</button>
+      </div>
+      <ul id="questions"></ul>
+    </div>
+
+    <div id="twister-generator">
+      <h2>🎤 Level 1 Tongue Twisters!</h2>
+      <div id="twister-inputs">
+        <label for="count">How many twisters? (max 5)</label>
+        <input type="number" id="count" min="1" max="5" value="1" />
+        <button onclick="showTwisters()">🔄 Generate!</button>
+      </div>
+      <ul id="twisters"></ul>
+    </div>
+  </div>
+
+  <footer>© 2025 Young Learners Curriculum. All rights reserved.</footer>
+
+  <script>
+    const questionsArray = [
+      "What is your Dad's name?","How old is your best friend?","What color is your shirt?","What is your favorite fruit?","Do you have a pet?","What time did you wake up?","Who is your teacher?","What is your favorite color?","Do you like pizza?","What is your favorite toy?",
+      "What is your Mom's name?","How many brothers do you have?","What is your favorite animal?","Do you like ice cream?","Can you swim?","What is your favorite game?","Do you like music?","Where do you live?","Can you ride a bike?","What color are your shoes?",
+      "Who is your best friend?","Do you have a sister?","What is your favorite snack?","What is your favorite sport?","Can you run fast?","Do you like reading?","What is your favorite book?","Do you have a favorite song?","What is your favorite place?","Do you like drawing?",
+      "Do you like dancing?","What is your favorite drink?","Can you jump high?","What is your favorite holiday?","Do you like cats?","Do you like dogs?","What is your favorite subject?","What is your favorite season?","Can you sing?","Do you like going to the park?",
+      "What color is your bag?","Do you like helping at home?","What is your favorite breakfast?","Do you have a favorite movie?","What makes you happy?","Do you like sunny days?","What do you like to do after school?","Do you like playing outside?","Can you whistle?","Why do you smile today?"
+    ];
+    const emojis1 = ['🐶','🌈','🎈','🍎','⭐','🐱','⚽','🎵','📚','🚀'];
+
+    function showRandomQuestions() {
+      const num = parseInt(document.getElementById('num').value, 10) || 5;
+      const copy = [...questionsArray];
+      const list = document.getElementById('questions');
+      list.innerHTML = '';
+      for (let i = 0; i < num && copy.length > 0; i++) {
+        const idx = Math.floor(Math.random() * copy.length);
+        const question = copy.splice(idx, 1)[0];
+        const li = document.createElement('li');
+        const emoji = emojis1[Math.floor(Math.random() * emojis1.length)];
+        li.innerHTML = `<span class="emoji">${emoji}</span>${question}`;
+        list.appendChild(li);
+      }
+      document.getElementById('question-inputs').style.display = 'none';
+    }
+
+    const twisters = [
+      "Sheep sleep in a sheep shed.","Red roses bloom in a red room.","Black birds build big bird beds.","Green grass grows in the green ground.","Silly snakes slither slowly.",
+      "Tall trees touch the tall tower.","Funny foxes find fresh fish.","Pretty pigs pick pink petals.","Busy bees buzz by the blue bush.","Happy hippos hop high.",
+      "Pink pigs play in the park.","Tom takes ten tiny toys.","Curious cats can climb chairs.","Friendly frogs find fresh fruit.","Lazy lions love lying low.",
+      "Bob bakes big brown bread.","Carla cooks colorful carrots.","People pour pure purple paint.","Dan does dirty dishes today.","Sally sells seven soft socks.",
+      "Tim takes two tiny trains.","Will wears warm wool.","Fat fish flop fast.","Crazy cats catch cold mice.","Green grapes grow good.",
+      "Peter paints pretty pictures.","Bill buys blue balloons.","Mary makes many maps.","Nina needs nine notebooks.","Quick kittens kiss tiny puppies.",
+      "Kind kids kick kites.","Frank's friends find five frogs.","Tony takes ten tiny tomatoes.","David draws deep dots.","Big babies blow big bubbles.",
+      "Little Lucy licks lollipop lollies.","Clever kids clean cars.","Soft socks slide softly.","Seven small sheep sleep.","Tiny trains travel to town.",
+      "Sam sees seven small ships.","Dan digs deep dirt.","Paul peels pretty pears.","Mary makes many muffins.","Leo likes red lemonade.",
+      "Kate keeps kind kittens.","Gail gives good gifts.","Dan drinks dark cola.","Bob buys big bananas.","Sam slips on small stones."
+    ];
+    const emojis2 = ['👅','😜','🦆','🐽','🎈','🌸','🐝','🍎','⭐','🚂'];
+
+    function showTwisters() {
+      let n = parseInt(document.getElementById('count').value, 10) || 1;
+      n = Math.min(5, Math.max(1, n));
+      const copy = [...twisters];
+      const list = document.getElementById('twisters');
+      list.innerHTML = '';
+      for (let i = 0; i < n && copy.length > 0; i++) {
+        const idx = Math.floor(Math.random() * copy.length);
+        const tt = copy.splice(idx, 1)[0];
+        const li = document.createElement('li');
+        const em = emojis2[Math.floor(Math.random() * emojis2.length)];
+        li.innerHTML = `<span class="emoji">${em}</span>${tt}`;
+        list.appendChild(li);
+      }
+      document.getElementById('twister-inputs').style.display = 'none';
+    }
+  </script>
+</body>
+</html>
